@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface: 252 252 255;
+  --surface-muted: 244 244 250;
+}
+
+.dark {
+  --surface: 17 16 28;
+  --surface-muted: 24 22 40;
+}
+
+/* Author backgrounds on html stop Chrome from using pure black canvas with html.dark + empty #root */
+html {
+  min-height: 100%;
+  background-color: #f0f2ff;
+  color-scheme: light;
+}
+
+html.dark {
+  background-color: #1e293b;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  color: #0f172a;
+  background: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dark body {
+  color: #f1f5f9;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Page shell: gradient + subtle grid (always visible without Tailwind purge issues) */
+.app-shell {
+  min-height: 100vh;
+  background-color: #f0f2ff;
+  background-image:
+    radial-gradient(ellipse 100% 120% at 100% -30%, rgb(165 180 252 / 0.45), transparent 55%),
+    radial-gradient(ellipse 80% 80% at 0% 100%, rgb(103 232 249 / 0.2), transparent 50%),
+    linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+  background-size: auto, auto, 100% 100%;
+}
+
+.dark .app-shell {
+  background-color: #07060f;
+  background-image:
+    radial-gradient(ellipse 90% 100% at 100% 0%, rgb(79 70 229 / 0.35), transparent 55%),
+    radial-gradient(ellipse 70% 80% at 0% 100%, rgb(6 182 212 / 0.15), transparent 45%),
+    linear-gradient(180deg, #0c0a14 0%, #111827 100%);
+}
+
+.app-grid-pattern {
+  background-image: linear-gradient(
+      to right,
+      rgb(148 163 184 / 0.07) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgb(148 163 184 / 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.dark .app-grid-pattern {
+  background-image: linear-gradient(
+      to right,
+      rgb(148 163 184 / 0.05) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgb(148 163 184 / 0.05) 1px, transparent 1px);
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-indigo-200/40 bg-white/75 shadow-card backdrop-blur-md dark:border-indigo-500/20 dark:bg-slate-900/70 dark:shadow-card-dark;
+  }
+
+  .panel-inner {
+    @apply p-5 sm:p-6;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .text-gradient-brand {
+    @apply bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-600 bg-clip-text text-transparent dark:from-indigo-400 dark:via-violet-400 dark:to-cyan-400;
+  }
+}

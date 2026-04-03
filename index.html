@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finance Dashboard</title>
+    <!-- Theme before paint (avoids browser dark canvas = solid black when #root is still empty) -->
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem("finance-dashboard");
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          var st = parsed.state !== undefined ? parsed.state : parsed;
+          if (st && st.darkMode === true) {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <!-- Must run after script above: same colors as .app-shell so first paint is never pure black -->
+    <style>
+      html {
+        min-height: 100%;
+        background-color: #f0f2ff;
+      }
+      html.dark {
+        background-color: #1e293b;
+      }
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: transparent;
+      }
+      #root {
+        min-height: 100vh;
+      }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
